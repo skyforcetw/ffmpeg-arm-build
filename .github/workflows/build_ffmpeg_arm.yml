@@ -19,6 +19,13 @@ jobs:
           sudo apt-get install -y ninja-build nasm pkg-config autoconf automake libtool python3-pip
           pip install --break-system-packages cmake==3.28.3
 
+      - name: Configure standalone static ffmpeg binary
+        working-directory: fam
+        run: |
+          sed -i 's/--enable-shared/--disable-shared/' scripts/ffmpeg/build.sh
+          sed -i 's/--disable-static/--enable-static --enable-ffmpeg --disable-ffplay --disable-ffprobe/' scripts/ffmpeg/build.sh
+          grep -n -E 'enable-static|enable-ffmpeg' scripts/ffmpeg/build.sh
+
       - name: Build FFmpeg for armeabi-v7a with libx265
         working-directory: fam
         run: |
@@ -30,8 +37,8 @@ jobs:
             --enable-libx265 \
             --android-api-level=21
 
-      - name: Upload built ffmpeg artifact
+      - name: Upload built ffmpeg binary
         uses: actions/upload-artifact@v4
         with:
-          name: ffmpeg-armeabi-v7a-libx265
-          path: fam/output/
+          name: ffmpeg-armeabi-v7a-bin
+          path: fam/build/ffmpeg/armeabi-v7a/bin/ffmpeg
