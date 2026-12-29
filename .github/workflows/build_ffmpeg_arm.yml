@@ -20,6 +20,9 @@ jobs:
 
       - name: Build FFmpeg for armeabi-v7a with libx265 (GPL)
         working-directory: fam
+        env:
+          ANDROID_SDK_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
         run: |
           ./ffmpeg-android-maker.sh \
             --target-abis=armeabi-v7a \
