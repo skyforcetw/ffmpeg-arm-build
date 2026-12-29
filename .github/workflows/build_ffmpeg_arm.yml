@@ -18,15 +18,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build nasm pkg-config autoconf automake libtool
 
-      - name: Build FFmpeg for armeabi-v7a with libx265 (GPL)
+      - name: Build FFmpeg for armeabi-v7a with libx265
         working-directory: fam
         run: |
           export ANDROID_SDK_HOME="/usr/local/lib/android/sdk"
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          echo "SDK=$ANDROID_SDK_HOME NDK=$ANDROID_NDK_HOME"
+          export CMAKE_POLICY_VERSION_MINIMUM=3.5
           ./ffmpeg-android-maker.sh \
             --target-abis=armeabi-v7a \
-            --enable-gpl \
             --enable-libx265 \
             --android-api-level=21
 
